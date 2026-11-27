@@ -323,24 +323,24 @@ export const register: Register = on => {
     const [name, question, deliverable] = STAGES[active]!
     const { Box, Text, Button } = $.ui.resolve(e)
 
+    const cols = (e.props as { bodyColumns?: number }).bodyColumns ?? e.viewport?.columns ?? 80
+    const isWide = cols >= 120
+
+    // Buttons come first so a narrow terminal clips the description, never the buttons.
     return (
       <Box>
-        <Text color="cyan">MELC {active + 1}/12 {name} </Text>
-        <Text dimColor>
-          {doneCount(c, active)}/{CHECKLISTS[active]!.length} done. {question} Deliverable: {deliverable}{' '}
-        </Text>
+        <Text color="cyan">MELC {active + 1}/12 {name} {doneCount(c, active)}/{CHECKLISTS[active]!.length} </Text>
         <Button key="prev" label="<" onPress={() => setStage($, Math.max(0, active - 1))} />
         <Button
           key="next"
           label={`> ${stageName(active + 1)}`}
           onPress={() => setStage($, Math.min(STAGES.length - 1, active + 1))}
         />
-        <Button
-          key="open"
-          label="Playbook"
-          onPress={() => $.ui.open({ id: PANE, title: TITLE })}
-        />
+        <Button key="open" label="Playbook" onPress={() => $.ui.open({ id: PANE, title: TITLE })} />
         <Button key="hide" label="Hide" onPress={() => update($, isBandHidden, () => true)} />
+        {isWide && (
+          <Text dimColor> {question} Deliverable: {deliverable}</Text>
+        )}
       </Box>
     )
   })
