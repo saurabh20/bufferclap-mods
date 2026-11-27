@@ -1,0 +1,12 @@
+{
+  "name": "bufferclap-mods",
+  "owner": { "name": "Saurabh Mukhekar" },
+  "description": "Claude Code mods by Bufferclap",
+  "plugins": [
+    {
+      "name": "marketing-engineering-playbook",
+      "source": "./marketing-engineering-playbook",
+      "description": "Bufferclap Marketing Engineering Playbook: /mel pane, lifecycle stage band and per-stage checklists."
+    }
+  ]
+}

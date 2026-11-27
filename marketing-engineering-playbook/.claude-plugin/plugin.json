@@ -1,0 +1,10 @@
+{
+  "name": "marketing-engineering-playbook",
+  "version": "0.2.0",
+  "description": "Bufferclap Marketing Engineering Playbook: a /mel pane with every section and a lifecycle-stage band above the prompt in each session.",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "Saurabh Mukhekar"
+  },
+  "license": "MIT"
+}
